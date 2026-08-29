@@ -299,6 +299,12 @@ private fun CurrentExerciseCard(vm: TrainViewModel, state: TrainState, onChange:
             ValueStepper(
                 value = fmtKg(state.weightKg), unit = "KG",
                 onDecrement = { vm.adjustWeight(-2.5) }, onIncrement = { vm.adjustWeight(2.5) },
+                onValueChange = { typed ->
+                    typed.toDoubleOrNull()?.let { kg ->
+                        val clamped = kg.coerceIn(0.0, 500.0)
+                        vm.setWeight(clamped)
+                    }
+                },
                 decLabel = "\u2212", incLabel = "+",
             )
             Spacer(Modifier.height(8.dp))
@@ -313,6 +319,11 @@ private fun CurrentExerciseCard(vm: TrainViewModel, state: TrainState, onChange:
         ValueStepper(
             value = state.reps.toString(), unit = "REPS",
             onDecrement = { vm.adjustReps(-1) }, onIncrement = { vm.adjustReps(1) },
+            onValueChange = { typed ->
+                typed.toIntOrNull()?.let { r ->
+                    vm.setReps(r.coerceIn(1, 200))
+                }
+            },
             decLabel = "\u2212", incLabel = "+",
         )
 

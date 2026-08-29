@@ -187,9 +187,17 @@ class TrainViewModel(app: Application) : AndroidViewModel(app) {
         _state.value = _state.value.copy(reps = (_state.value.reps + delta).coerceIn(1, 200))
     }
 
+    fun setReps(value: Int) {
+        _state.value = _state.value.copy(reps = value.coerceIn(1, 200))
+    }
+
     fun adjustWeight(delta: Double) {
         val next = (_state.value.weightKg + delta).coerceIn(0.0, 500.0)
         _state.value = _state.value.copy(weightKg = Math.round(next * 4.0) / 4.0)
+    }
+
+    fun setWeight(value: Double) {
+        _state.value = _state.value.copy(weightKg = value.coerceIn(0.0, 500.0))
     }
 
     fun setEquipment(equipment: String) {

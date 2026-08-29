@@ -139,13 +139,14 @@ private fun WeighInStepper(vm: BodyViewModel, state: BodyState) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SectionLabel("Today's weigh-in")
-            Text("no keyboard", style = MaterialTheme.typography.labelMedium, color = TextMid)
+            Text("tap number to type", style = MaterialTheme.typography.labelMedium, color = TextMid)
         }
         Spacer(Modifier.height(18.dp))
         ValueStepper(
             value = fmtKg(weighInKg), unit = "KG",
             onDecrement = { weighInKg = (weighInKg - 0.1).coerceAtLeast(30.0); weighInKg = Math.round(weighInKg * 10.0) / 10.0; saved = false },
             onIncrement = { weighInKg = (weighInKg + 0.1).coerceAtMost(300.0); weighInKg = Math.round(weighInKg * 10.0) / 10.0; saved = false },
+            onValueChange = { typed -> typed.toDoubleOrNull()?.let { weighInKg = it.coerceIn(30.0, 300.0); saved = false } },
             decLabel = "\u2212", incLabel = "+",
         )
         Spacer(Modifier.height(8.dp))

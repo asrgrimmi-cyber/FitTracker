@@ -50,9 +50,9 @@ class MainActivity : ComponentActivity() {
 private data class Tab(val label: String, val glyph: String)
 
 private val TABS = listOf(
-    Tab("Train", "\u25B2"),
-    Tab("Body", "\u25CF"),
-    Tab("History", "\u25A4"),
+    Tab("Train", "\uD83C\uDFCB"),      // 🏋 person lifting weights
+    Tab("Body", "\uD83E\uDDCD"),        // 🧍 person standing
+    Tab("History", "\uD83D\uDD50"),     // 🕐 clock
 )
 
 @Composable
@@ -85,7 +85,7 @@ fun AppRoot() {
                         icon = {
                             Text(
                                 item.glyph,
-                                fontSize = 14.sp,
+                                fontSize = 20.sp,
                                 color = if (tab == index) Orange else TextMid,
                             )
                         },
